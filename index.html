@@ -1,0 +1,114 @@
+<head>
+	<title>Unofficial Enfosi Class Fusion</title>
+	<style>
+	* {
+		font-family: sans-serif;
+		font-weight: bold;
+	}
+	
+	div {
+		padding: 6.4px 3.2px 3.2px 6.4px;
+	}
+	</style>
+</head>
+<body>
+	<input id="gig"><br>Insert the name of base Class here</input><br>
+	<input id="gler"><br>Insert the name of Class that base Class will fuse with here</input><br>
+	<button onclick="fusion(document.getElementById('gig').value, document.getElementById('gler').value)"><br>FUUUUUUUUUUUSION... HAAAA!</button>
+	<div id="info"></div>
+	<script>
+	let classes = [
+		"Giggler",
+		["Gig","gler"],
+		"Gazo",
+		["Ga","zo"],
+		"Gloober",
+		["Gloo","ber"],
+		"Gembo",
+		["Gem","bo"],
+		"Cheerer",
+		["Chee","rer"],
+		"Gleeber",
+		["Glee","ber"],
+		"Glaaber",
+		["Glaa","ber"],
+	]
+	
+	function fusion(x, y){
+		perks = ["<div style='background-color: rgba(2, 255, 0, 0.5);border-top: 4px solid black; text-align: center;font-size: 16px;'>","<div style='border-top: 4px solid black;border-bottom: 4px solid black;background-color:rgba(181, 181, 181, 0.5);text-align: center;font-size: 16px;'>","<div style='background-color:rgba(255, 0, 0, 0.5);text-align: center;font-size: 16px;'>"]
+		if(!classes.includes(document.getElementById("gig").value) || !classes.includes(document.getElementById("gler").value)){
+			alert("Aaaaaand it turned into disturbingly looking Enphosian.\n\nAre you sure you put their names into input boxes?")
+			return 0
+		}
+		if(document.getElementById("gig").value == document.getElementById("gler").value){
+			alert("dude that's just "+x+" bruh")
+			return 0
+		}
+		fusedName = classes[classes.indexOf(x)+1][0]+classes[classes.indexOf(y)+1][1]
+		if(x=="Gleeber" && y == "Glaaber")
+			fusedName = "Gleebear"
+		if(x=="Glaaber" && y == "Gleeber")
+			fusedName = "Glaabaer"
+		if(x=="Giggler" || y=="Giggler"){
+			perks[2] += "Cannot sell weapons.<br>"
+		}
+		if(x=="Gazo"){
+			perks[0] += "Gains clip-ammo for every kill, bypasses limit.<br>+50% bonus damage on headshots.<br>"
+			perks[2] += "Melee weapon swing cooldowns are 50% slower.<br>"
+		}
+		if(y=="Gazo"){
+			perks[0] += "Melee weapon swing cooldowns are 50% faster.<br>"
+			perks[2] += "Loses clip-ammo for every kill.<br>-50% bonus damage on headshots.<br>"
+		}
+		if(x=="Gloober"){
+			perks[0] += "Healing is 50% more effective, applies regen.<br>Damaging non-Glaggles applies poison.<br>"
+			perks[2] += `Non-${x} and non-${y} weapons are 50% weaker.<br>`
+		}
+		if(y=="Gloober"){
+			perks[0] += `Non-${x} and non-${y} weapons are 50% stronger.<br>`
+			perks[2] += "Healing is 50% less effective, applies decay.<br>Damaging non-Glaggles applies regeneration.<br>"
+		}
+		if(x=="Gembo"){
+			perks[0] += `+50% damage on ${x}-based and ${y}-based explosions.<br>`
+			perks[1] += "Explodes when hurt, scales on damage taken.<br>"
+			perks[2] += "Missing melee swings will hit yourself.<br>"
+		}
+		if(y=="Gembo"){
+			perks[0] += "Missing melee swings will heal yourself.<br>"
+			perks[1] += "Explodes when healing, scales on damage restored.<br>"
+			perks[2] += `-50% damage on ${x}-based and ${y}-based explosions.<br>`
+		}
+		if(x=="Cheerer"){
+			perks[0] += `Cheerer explosions leave a lingering effect.<br>`
+			perks[1] += "Deployables altered when created as Cheerer.<br>"
+			perks[2] += "Weapon ability recharges are twice as long.<br>"
+		}
+		if(y=="Cheerer"){
+			perks[0] += "Weapon ability recharges are twice as short.<br>"
+			perks[1] += "Deployables do not explode on contact.<br>"
+			perks[2] += `${x} and ${y} explosions leave a toxicating effect.<br>`
+		}
+		if(x=="Gleeber"){
+			perks[0] += `Gleeboard's Skate ability boosts you upon use.<br>Being boosted grants a 50% melee damage bonus.<br>`
+			perks[1] += "Knockback applied and received are 50% stronger.<br>"
+			perks[2] += "Receives 33% more damage if not boosted.<br>Unable to gain any resistance bonuses.<br>"
+		}
+		if(y=="Gleeber"){
+			perks[0] += "Receives 33% less damage if not boosted.<br>Resistance bonuses are doubled.<br>"
+			perks[1] += "Knockback applied and received are 50% weaker.<br>"
+			perks[2] += `Gleeboard's Skate ability boosts you backwards upon use and ${["Giggle Guitar's Summon ability kills Glooble on use","Fugorg Glove's Charge ability no longer targets","Gloober's Heal ability no longer hurts Enfosi ","Gembo's Detonate ability deals damage to user","Cheer Present is sending out grenades chaotically","",`Glaaber Club's Slam ability's self-damage gains "infinite hitting" property`][classes.indexOf(x)/2]}.<br>Being boosted grants a 50% melee damage loss.<br>`
+		}
+		if(x=="Glaaber"){
+			perks[0] += `Glaaber weapon downsides are nullified.<br>Slowing grants 1/3rd resistance and a speed bonus.<br>`
+			perks[1] += "Knockback received is heavily reduced.<br>"
+			perks[2] += "Bad recoil control and spread with ranged weapons.<br>Unable to gain most speed bonuses.<br>"
+		}
+		if(y=="Glaaber"){
+			perks[0] += "Great recoil control and spread with ranged weapons.<br>Speed bonuses are doubled.<br>"
+			perks[1] += "Knockback received is heavily increased.<br>"
+			perks[2] += `Glaaber weapon downsides are doubled.<br>Slowing grants -1/3rd resistance and a speed loss.<br>`
+		}
+		document.getElementById("info").innerHTML = `<div style="padding: 0; display: grid; text-align: center; width: 400px; background-color: rgba(255,255,122,1); border: 4px solid black; font-size: 40px;">`+fusedName+`<br>(${x} + ${y})`+"<br>"+perks[0]+"</div><br>"+perks[1]+"</div><br>"+perks[2]+`</div></div>`
+	}
+	</script>
+</body>
